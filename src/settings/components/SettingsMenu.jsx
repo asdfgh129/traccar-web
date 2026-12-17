@@ -11,6 +11,8 @@ import TodayIcon from '@mui/icons-material/Today';
 import SendIcon from '@mui/icons-material/Send';
 import RouterIcon from '@mui/icons-material/Router';
 import DnsIcon from '@mui/icons-material/Dns';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
+import DescriptionIcon from '@mui/icons-material/Description';
 import HelpIcon from '@mui/icons-material/Help';
 import PaymentIcon from '@mui/icons-material/Payment';
 import CampaignIcon from '@mui/icons-material/Campaign';
@@ -21,6 +23,7 @@ import { useTranslation } from '../../common/components/LocalizationProvider';
 import { useAdministrator, useManager, useRestriction } from '../../common/util/permissions';
 import useFeatures from '../../common/util/useFeatures';
 import MenuItem from '../../common/components/MenuItem';
+import { nativeEnvironment, nativePostMessage } from '../../common/components/NativeInterface';
 
 const SettingsMenu = () => {
   const t = useTranslation();
@@ -44,6 +47,20 @@ const SettingsMenu = () => {
           icon={<TuneIcon />}
           selected={location.pathname === '/settings/preferences'}
         />
+        {nativeEnvironment && (
+          <>
+            <MenuItem
+              title={t('traceoneLocationSettings') || 'Location settings'}
+              icon={<LocationOnIcon />}
+              onClick={() => nativePostMessage('clientSettings')}
+            />
+            <MenuItem
+              title={t('traceoneLogs') || 'Logs'}
+              icon={<DescriptionIcon />}
+              onClick={() => nativePostMessage('logs')}
+            />
+          </>
+        )}
         {!readonly && (
           <>
             <MenuItem

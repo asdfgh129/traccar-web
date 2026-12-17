@@ -81,6 +81,8 @@
     "sharedPhone": "电话",
     "sharedRequired": "必填",
     "sharedPreferences": "首选项",
+    "traceoneLocationSettings": "定位设置",
+    "traceoneLogs": "日志",
     "sharedPermissions": "权限",
     "sharedConnections": "连接",
     "sharedExtra": "附加",
