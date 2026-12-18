@@ -16,6 +16,12 @@ export const nativePostMessage = (message) => {
   }
 };
 
+export const sendNativeConfig = (config) => {
+  if (!nativeEnvironment) return;
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(config))));
+  nativePostMessage(`config|${encoded}`);
+};
+
 export const generateLoginToken = async () => {
   if (nativeEnvironment) {
     let token = '';
