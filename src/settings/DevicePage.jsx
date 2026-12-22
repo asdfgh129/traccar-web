@@ -12,7 +12,6 @@ import {
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import FileInput from '../common/components/FileInput';
-import { nativeEnvironment, sendNativeConfig } from '../common/components/NativeInterface';
 import EditItemView from './components/EditItemView';
 import EditAttributesAccordion from './components/EditAttributesAccordion';
 import SelectField from '../common/components/SelectField';
@@ -179,21 +178,6 @@ const DevicePage = () => {
             setAttributes={(attributes) => setItem({ ...item, attributes })}
             definitions={{ ...commonDeviceAttributes, ...deviceAttributes }}
           />
-          {nativeEnvironment && item.attributes?.['traceone.key'] && (
-            <Button
-              variant="contained"
-              color="primary"
-              onClick={() => sendNativeConfig({
-                id: item.attributes?.['traceone.uniqueId'] || item.uniqueId,
-                udp_host: item.attributes?.['traceone.udpHost'],
-                udp_port: item.attributes?.['traceone.udpPort'],
-                udp_key_id: item.attributes?.['traceone.keyId'] || 1,
-                udp_key: item.attributes?.['traceone.key'],
-              })}
-            >
-              下发到客户端
-            </Button>
-          )}
         </>
       )}
       <QrCodeDialog open={showQr} onClose={() => setShowQr(false)} />
