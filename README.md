@@ -27,6 +27,14 @@ To build a production bundle:
 npm run build
 ```
 
+## Native bridge
+
+When the web app runs inside a native WebView wrapper, `src/common/components/NativeInterface.js` exchanges session state with the host:
+
+- `authentication` — the login page asks the host for a stored login token.
+- `login|<token>` — posted after a successful login with a token from `/api/session/token` (trimmed). If token generation fails, nothing is posted: a temporary failure is not a logout and must not clear the host's stored token.
+- `logout` — posted on explicit user logout or when token restoration is rejected by the server.
+
 ## Team
 
 - Anton Tananaev ([anton@traccar.org](mailto:anton@traccar.org))

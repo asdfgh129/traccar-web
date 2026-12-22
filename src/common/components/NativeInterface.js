@@ -32,12 +32,16 @@ export const generateLoginToken = async () => {
         body: new URLSearchParams(`expiration=${expiration}`),
       });
       if (response.ok) {
-        token = await response.text();
+        token = (await response.text()).trim();
       }
     } catch {
       token = '';
     }
-    nativePostMessage(`login|${token}`);
+    // A failed token request is not a logout: the WebView session may still be
+    // valid, so keep any previously stored token and only report a real token.
+    if (token) {
+      nativePostMessage(`login|${token}`);
+    }
   }
 };
 
